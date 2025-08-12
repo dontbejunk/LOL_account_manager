@@ -1,0 +1,7 @@
+{
+  "api_key": "",
+  "riot_api" :{
+    "puuid_api": "https://asia.api.riotgames.com/riot/account/v1/accounts/by-riot-id",
+    "rank_api": "https://tw2.api.riotgames.com/lol/league/v4/entries/by-puuid"
+  }
+}
