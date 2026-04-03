@@ -422,20 +422,27 @@ class LoLPlayerGUI:
 
         player = self.current_data[self.selected_player_index]
         player_id = player.get("player_id")
+        tag_line = player.get("tag_line")
 
         if not player_id:
             self.show_error("玩家 ID 不正確")
             return
 
-        if not messagebox.askyesno("確認刪除", f"確定要刪除玩家 '{player_id}' 嗎？"):
+        if not tag_line:
+            self.show_error("標籤不正確")
             return
 
-        self.set_loading(True, f"刪除玩家 {player_id}...")
+        player_display_name = f"{player_id}#{tag_line}"
+
+        if not messagebox.askyesno("確認刪除", f"確定要刪除玩家 '{player_display_name}' 嗎？"):
+            return
+
+        self.set_loading(True, f"刪除玩家 {player_display_name}...")
 
         def background_delete():
             try:
-                self.api_client.delete_player(player_id)
-                self.root.after(0, self.handle_delete_success, player_id)
+                self.api_client.delete_player(player_id, tag_line)
+                self.root.after(0, self.handle_delete_success, player_display_name)
             except APIClientError as exc:
                 self.root.after(0, self.handle_delete_error, exc.message)
             except Exception as exc:

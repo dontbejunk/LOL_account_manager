@@ -1,7 +1,13 @@
 from flask import Flask, jsonify, request
 import os
 import sys
-from backend.service.updater import PlayerUpdater
+from backend.service.updater import (
+    DuplicatePlayerError,
+    InvalidPlayerDataError,
+    InvalidPlayerInputError,
+    PlayerNotFoundError,
+    PlayerUpdater,
+)
 from backend.riot_api.riot_client import RiotAPIClient
 from backend.file_utils.storage import PlayerDataStorage
 
@@ -68,6 +74,8 @@ def update_player_data():
         result = updater.updater_all_player()
         message = "Player data updated with partial failures" if result["failed_players"] else "Player data updated successfully"
         return api_success(message, result)
+    except InvalidPlayerDataError as e:
+        return api_error(str(e), "PLAYER_DATA_INVALID", 500)
     except Exception as e:
         return api_error(f"Failed to update player data: {str(e)}", "PLAYER_UPDATE_FAILED", 500)
 
@@ -82,6 +90,12 @@ def add_player_data():
 
         updater.addplayer(player)
         return api_success("Player data added", {"player_id": player.get("player_id")})
+    except DuplicatePlayerError as e:
+        return api_error(str(e), "PLAYER_ALREADY_EXISTS", 409)
+    except InvalidPlayerInputError as e:
+        return api_error(str(e), "INVALID_REQUEST", 400)
+    except InvalidPlayerDataError as e:
+        return api_error(str(e), "PLAYER_DATA_INVALID", 500)
     except Exception as e:
         return api_error(f"Failed to add player data: {str(e)}", "PLAYER_ADD_FAILED", 500)
 
@@ -92,16 +106,30 @@ def get_player_data():
         updater = get_updater()
         players = updater.readplayer()
         return api_success("Player data loaded", players)
+    except InvalidPlayerDataError as e:
+        return api_error(str(e), "PLAYER_DATA_INVALID", 500)
     except Exception as e:
         return api_error(f"Failed to load player data: {str(e)}", "PLAYER_LOAD_FAILED", 500)
 
 
-@app.route('/api/players/<player_id>', methods=['DELETE'])
-def delete_player(player_id):
+@app.route('/api/players', methods=['DELETE'])
+def delete_player():
     try:
         updater = get_updater()
-        updater.delete_player(player_id)
-        return api_success("Player data deleted", {"player_id": player_id})
+        payload = request.get_json(silent=True)
+        if not isinstance(payload, dict):
+            return api_error("Invalid request payload", "INVALID_REQUEST", 400)
+
+        player_id = payload.get("player_id")
+        tag_line = payload.get("tag_line")
+        updater.delete_player(player_id, tag_line)
+        return api_success("Player data deleted", {"player_id": player_id, "tag_line": tag_line})
+    except InvalidPlayerInputError as e:
+        return api_error(str(e), "INVALID_REQUEST", 400)
+    except PlayerNotFoundError as e:
+        return api_error(str(e), "PLAYER_NOT_FOUND", 404)
+    except InvalidPlayerDataError as e:
+        return api_error(str(e), "PLAYER_DATA_INVALID", 500)
     except Exception as e:
         return api_error(f"Failed to delete player data: {str(e)}", "PLAYER_DELETE_FAILED", 500)
 

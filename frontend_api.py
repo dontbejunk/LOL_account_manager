@@ -30,8 +30,16 @@ class LocalAPIClient:
         )
         return payload.get("data") or {}
 
-    def delete_player(self, player_id):
-        payload = self._request("DELETE", f"/players/{player_id}", timeout=10)
+    def delete_player(self, player_id, tag_line):
+        payload = self._request(
+            "DELETE",
+            "/players",
+            json={
+                "player_id": player_id,
+                "tag_line": tag_line,
+            },
+            timeout=10,
+        )
         return payload.get("data") or {}
 
     def refresh_players(self):
