@@ -3,9 +3,9 @@
         "player_id": "\u7c73\u7c89\u6e6f\u6e6f\u8d85\u53ef\u611b",
         "tag_line": "3881",
         "note": "sk996675",
-        "tier": "GOLD",
-        "rank": "II",
-        "points": 55
+        "tier": "PLATINUM",
+        "rank": "IV",
+        "points": 24
     },
     {
         "player_id": "\u62d2\u7d55\u7576\u9b6f\u86c7",
@@ -44,23 +44,23 @@
         "tag_line": "7341",
         "note": "\u67da\u5b50",
         "tier": "PLATINUM",
-        "rank": "IV",
-        "points": 0
+        "rank": "III",
+        "points": 16
     },
     {
         "player_id": "\u5495\u5495\u5495",
         "tag_line": "7927",
         "note": "\u5c0f\u5b89\u5f1f",
         "tier": "EMERALD",
-        "rank": "IV",
-        "points": 49
+        "rank": "II",
+        "points": 66
     },
     {
         "player_id": "\u628a\u9152\u554f\u9752\u5929 \u4f60\u5abd\u98db\u4e0a\u5929",
         "tag_line": "1923",
         "note": "\u5c55\u5f1f\u5f1f",
         "tier": "GOLD",
-        "rank": "II",
-        "points": 99
+        "rank": "IV",
+        "points": 20
     }
 ]
