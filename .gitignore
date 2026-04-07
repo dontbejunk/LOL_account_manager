@@ -1,1 +1,4 @@
 config.json
+setting.json
+player_data.db
+*.db

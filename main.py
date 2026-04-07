@@ -3,11 +3,11 @@ import time
 
 import requests
 
-from frontend import LoLPlayerGUI
+from app.ui.gui import LoLPlayerGUI
 
 
 def start_backend():
-    from backend.api import app as backend_app
+    from app.backend.api import app as backend_app
 
     backend_app.run()
 
